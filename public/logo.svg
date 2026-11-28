@@ -1,0 +1,68 @@
+<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgNavyGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0B1A42" />
+      <stop offset="60%" stop-color="#07102A" />
+      <stop offset="100%" stop-color="#030818" />
+    </radialGradient>
+    <linearGradient id="goldMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9DF7B" />
+      <stop offset="25%" stop-color="#C99726" />
+      <stop offset="50%" stop-color="#FFF2A8" />
+      <stop offset="75%" stop-color="#B38018" />
+      <stop offset="100%" stop-color="#F5D061" />
+    </linearGradient>
+    <linearGradient id="goldInner" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5B942" />
+      <stop offset="50%" stop-color="#FFF5B8" />
+      <stop offset="100%" stop-color="#9C6B10" />
+    </linearGradient>
+    <linearGradient id="lightningCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#70F3FF" />
+      <stop offset="40%" stop-color="#00D2FF" />
+      <stop offset="80%" stop-color="#0072FF" />
+      <stop offset="100%" stop-color="#0044B2" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="200" r="190" fill="url(#goldMetallic)" />
+  <circle cx="200" cy="200" r="183" fill="#040817" />
+  <circle cx="200" cy="200" r="179" fill="url(#goldInner)" />
+  <circle cx="200" cy="200" r="172" fill="url(#bgNavyGrad)" />
+  <circle cx="200" cy="180" r="130" fill="#0D2561" opacity="0.35" />
+
+  <circle cx="195" cy="165" r="68" stroke="url(#goldMetallic)" stroke-width="8" fill="none" />
+  <g stroke="url(#goldMetallic)" stroke-width="4" stroke-linecap="round">
+    <line x1="210" y1="130" x2="245" y2="115" />
+    <line x1="245" y1="115" x2="280" y2="115" />
+    <line x1="245" y1="115" x2="270" y2="145" />
+    <line x1="150" y1="195" x2="125" y2="215" stroke-width="5" />
+  </g>
+
+  <circle cx="210" cy="130" r="5" fill="url(#goldMetallic)" />
+  <circle cx="245" cy="115" r="7" fill="url(#goldMetallic)" />
+  <circle cx="280" cy="115" r="8" fill="url(#goldMetallic)" />
+  <circle cx="270" cy="145" r="7" fill="url(#goldMetallic)" />
+  <circle cx="125" cy="215" r="6" fill="url(#goldMetallic)" />
+
+  <path d="M215 140 L245 205 M275 140 L245 205 M225 185 L265 185" stroke="url(#goldMetallic)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="275" y1="150" x2="275" y2="205" stroke="url(#goldMetallic)" stroke-width="8" stroke-linecap="round" />
+
+  <polygon points="200,75 145,170 185,170 155,245 240,145 195,145" fill="url(#lightningCyan)" stroke="#E5F9FF" stroke-width="3.5" stroke-linejoin="round" />
+  <polygon points="196,88 155,162 186,162 165,225 224,152 192,152" fill="#FFFFFF" opacity="0.45" />
+
+  <text x="200" y="275" text-anchor="middle" fill="url(#goldMetallic)" font-family="'Poppins', 'Arial Black', sans-serif" font-weight="900" font-size="36" letter-spacing="3">JBAI DIGITAL</text>
+  <text x="200" y="298" text-anchor="middle" fill="url(#goldInner)" font-family="'Poppins', sans-serif" font-weight="700" font-size="13" letter-spacing="2">ARTIFICIAL INTELLIGENCE</text>
+  <text x="200" y="314" text-anchor="middle" fill="url(#goldInner)" font-family="'Poppins', sans-serif" font-weight="700" font-size="13" letter-spacing="2">SOLUTIONS</text>
+
+  <g transform="translate(168, 324) scale(0.65)">
+    <circle cx="50" cy="50" r="46" fill="#060C1F" stroke="url(#goldMetallic)" stroke-width="6" />
+    <circle cx="50" cy="50" r="38" stroke="url(#goldInner)" stroke-width="2" fill="none" />
+    <ellipse cx="50" cy="50" rx="20" ry="36" stroke="url(#goldInner)" stroke-width="2.5" fill="none" />
+    <line x1="14" y1="50" x2="86" y2="50" stroke="url(#goldInner)" stroke-width="2.5" />
+    <line x1="20" y1="32" x2="80" y2="32" stroke="url(#goldInner)" stroke-width="2" opacity="0.8" />
+    <line x1="20" y1="68" x2="80" y2="68" stroke="url(#goldInner)" stroke-width="2" opacity="0.8" />
+    <rect x="22" y="40" width="56" height="20" rx="4" fill="#040816" stroke="url(#goldMetallic)" stroke-width="2" />
+    <text x="50" y="55" text-anchor="middle" fill="url(#goldMetallic)" font-family="'Poppins', sans-serif" font-weight="900" font-size="14" letter-spacing="1">JBAI</text>
+  </g>
+</svg>

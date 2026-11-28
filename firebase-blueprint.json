@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Client": {
+      "title": "Client",
+      "description": "Client website record submitted via the Instant Builder form",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "businessName": { "type": "string", "maxLength": 150 },
+        "businessCategory": { "type": "string", "maxLength": 100 },
+        "aboutBusiness": { "type": "string", "maxLength": 5000 },
+        "location": { "type": "string", "maxLength": 150 },
+        "pricing": { "type": "string", "maxLength": 2000 },
+        "photosLink": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string" },
+        "slug": { "type": "string", "maxLength": 150 },
+        "ratingSum": { "type": "integer" },
+        "ratingCount": { "type": "integer" }
+      },
+      "required": ["id", "businessName", "businessCategory", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review for a client business profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "rating": { "type": "integer" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "reviewText": { "type": "string", "maxLength": 600 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string" },
+        "source": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "rating", "authorName", "reviewText", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Clients collection storing website submissions, pending moderation by admin."
+    },
+    "/clients/{clientId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Subcollection of customer reviews for client profiles, moderated by admin."
+    }
+  }
+}

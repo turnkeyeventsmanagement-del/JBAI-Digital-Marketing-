@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'turnkeyeventsmanagement@gmail.com' && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    match /clients/{clientId} {
+      allow read: if resource.data.status == 'approved' || isAdmin();
+
+      allow create: if isValidId(clientId)
+        && incoming().status == 'pending'
+        && incoming().businessName is string && incoming().businessName.size() <= 150
+        && incoming().businessCategory is string && incoming().businessCategory.size() <= 100;
+
+      allow update: if isAdmin() || (
+        existing().status == 'pending' && incoming().status == 'pending'
+      );
+
+      allow delete: if isAdmin();
+
+      match /reviews/{reviewId} {
+        allow read: if resource.data.status == 'approved' || isAdmin();
+
+        allow create: if isValidId(reviewId) && (
+          isAdmin() || (
+            incoming().status == 'pending'
+            && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
+            && incoming().authorName is string && incoming().authorName.size() <= 100
+            && incoming().reviewText is string && incoming().reviewText.size() <= 600
+          )
+        );
+
+        allow update: if isAdmin();
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
